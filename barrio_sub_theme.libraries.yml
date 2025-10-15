@@ -1,0 +1,29 @@
+global-styling:
+  css:
+    component:
+      css/style.css: { weight: 20 }
+      css/colors.css: {}
+  js:
+    js/global.js: {}
+  dependencies:
+    - core/jquery
+    - core/jquery.once
+bootstrap:
+  css:
+    component:
+      /libraries/bootstrap/css/bootstrap.min.css: {}
+  js:
+    /libraries/popper/popper.min.js: {}
+    /libraries/bootstrap/js/bootstrap.min.js: {}
+  dependencies:
+    - core/jquery
+    - core/jquery.once
+color.preview:
+  version: VERSION
+  css:
+    theme:
+      color/preview.css: {}
+  js:
+    color/preview.js: {}
+  dependencies:
+    - color/drupal.color

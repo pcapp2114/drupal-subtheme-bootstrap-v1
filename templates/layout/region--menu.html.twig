@@ -1,0 +1,45 @@
+<div class="banner-menu">
+  <div class="main-menu">
+    <div class="banner-inner-menu">
+      <nav class="main-navigation" aria-label="Navigation">
+        {% if logged_in %}
+          {{ content }}
+        {% endif %}
+      </nav>
+
+      {# Display social media links here for md and up #}
+      <div class="d-none d-md-block">
+        <div class="d-flex justify-content-end social-media-links">
+
+          <a href="https://www.facebook.com/energygov" title="Follow DOE on Facebook" class="no-disclaimer">
+        <span class="fa fa-facebook fa-lg" aria-hidden="true">
+          <span class="visually-hidden">Follow DOE on Facebook</span>
+        </span>
+          </a>
+          <a href="https://www.youtube.com/user/USdepartmentofenergy" title="View DOE videos on YouTube"
+             class="no-disclaimer">
+        <span class="fa fa-youtube fa-lg" aria-hidden="true">
+          <span class="visually-hidden">View DOE videos on YouTube</span>
+        </span>
+          </a>
+          <a href="https://twitter.com/ENERGY" title="Follow DOE on Twitter" class="no-disclaimer">
+          <span class="fa fa-twitter fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Twitter</span>
+          </span>
+          </a>
+          <a href="https://www.instagram.com/energy" title="Follow DOE on Instagram" class="no-disclaimer">
+          <span class="fa fa-instagram fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Twitter</span>
+          </span>
+          </a>
+          <a href="https://www.linkedin.com/company/u-s--department-of-energy" title="Follow DOE on Linkedin"
+             class="no-disclaimer">
+          <span class="fa fa-linkedin fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Linkedin</span>
+          </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

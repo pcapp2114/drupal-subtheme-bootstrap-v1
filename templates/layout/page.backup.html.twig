@@ -1,0 +1,27 @@
+<header class="header clearfix" role="banner" aria-label="Site header">
+  {{ page.government_site }}
+  {{ page.header_logo }}
+  {{ page.menu }}
+</header>
+
+<div class="banner-main">
+  <div class="banner-node clearfix">
+    <div id="main" class="{{ container }}">
+      <div class="row row-offcanvas row-offcanvas-left clearfix">
+
+        <main class="main-content-article col-12">
+          <article>
+            <section class="section">
+              {# Skip link anchor is here #}
+              <a id="main-content" tabindex="-1"></a>
+              {{ page.content }}
+            </section>
+          </article>
+        </main>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ page.footer }}

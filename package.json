@@ -1,0 +1,28 @@
+{
+  "name": "your_theme",
+  "version": "1.0.0",
+  "description": "Drupal custom theme with SCSS, PostCSS, and Autoprefixer",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass --watch scss:css",
+    "build": "sass scss/style.scss css/style.css && postcss css/style.css -o css/style.css",
+    "dev": "sass --watch scss:css --style=expanded",
+    "build:prod": "sass scss/style.scss css/style.css --style=compressed && postcss css/style.css -o css/style.css",
+    "clean": "rm -f css/style.css css/style.css.map"
+  },
+  "keywords": [
+    "drupal",
+    "theme",
+    "scss",
+    "postcss",
+    "autoprefixer"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "autoprefixer": "^10.0.0",
+    "postcss": "^8.0.0",
+    "postcss-cli": "^11.0.0",
+    "sass": "^1.70.0"
+  }
+}

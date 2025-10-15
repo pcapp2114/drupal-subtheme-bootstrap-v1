@@ -1,0 +1,57 @@
+{%
+  set classes = [
+  'instagram-lite-block',
+]
+%}
+
+<div{{ attributes.addClass(classes) }}>
+  {% if heading %}
+    <div class="instagram-lite-block--contents__heading">
+      {{ heading }}
+    </div>
+  {% endif %}
+
+  {% if posts %}
+    <div class="instagram-lite-block--contents__items instagram_feed">
+      {% for post in posts %}
+        {% if post.media_type == 'VIDEO' %}
+          <div class="instagram_gallery instagram_new insta-video-wr">
+            <a href="{{ post.permalink }}" class="insta-link" rel="noopener" target="_blank">
+              <video class="insta-video"
+                     poster="{{ post.thumbnail_url }}"
+                     {% if autoplay == 1 %}autoplay="autoplay"{% endif%}
+                     loop="loop"
+                     muted="muted"
+                     width="640"
+                     height="480"
+                     playsinline="playsinline">
+                <source src="{{ post.media_url }}" type="video/mp4">
+              </video>
+            </a>
+          </div>
+        {% else %}
+
+            <div class="instagram_gallery instagram_new insta-image-wr">
+              <div class="instagram-alt-text-wrapper">
+              <div class="instagram-alt-text">{{ post.caption }}</div>
+            {% set image = {
+              '#theme':      'image',
+              '#uri':        post.media_url,
+              '#title':        post.caption,
+              '#alt':        post.caption,
+              '#attributes': {'class':'insta-image'}
+            } %}
+            {{ link(image, post.permalink, { 'class':['insta-link'], 'rel': 'noopener', 'target': '_blank'} ) }}
+          </div>
+    </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  {% if links %}
+    <div class="instagram-lite-block--contents__links">
+      {{ links }}
+    </div>
+  {% endif %}
+</div>

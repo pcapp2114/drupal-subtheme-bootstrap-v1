@@ -1,0 +1,41 @@
+<header class="header clearfix" role="banner" aria-label="Site header">
+  {{ page.government_site }}
+  {{ page.header_logo }}
+  {{ page.menu }}
+</header>
+
+{# display welcome user element #}
+{% if logged_in %}
+  {% if is_welcome_user %}
+    <div class="banner-node clearfix">
+      <div class="welcome-orgex-user">
+        <div class="welcome-orgex-user-name">
+          <p>Welcome <a class="user-account__link" href="/user" rel="account"
+                        title="Account">{{ welcome_username }}</a></p>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+{% endif %}
+
+<div class="banner-main">
+  <div class="banner-node clearfix">
+    <div id="main" class="{{ container }}">
+      <div class="row-offcanvas row-offcanvas-left clearfix">
+
+        <main class="main-content-homepage col-12">
+          <article>
+            <section class="section">
+              {# Skip link anchor is here #}
+              <a id="main-content" tabindex="-1"></a>
+              {{ page.content }}
+            </section>
+          </article>
+        </main>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ page.footer }}

@@ -1,0 +1,75 @@
+<footer class="banner-footer clearfix" aria-label="Footer">
+  <div class="banner-inner">
+    <div class="{{ container }}" role="contentinfo">
+
+      <div class="row">
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <div class="energy-footer-address">
+            <a class="footer-doe__image" href="https://www.energy.gov/" rel="canonical" title="Energy.gov"">
+            <img src="/themes/custom/barrio_sub_theme/assets/images/logo-doe-white.png" alt="Energy.gov"></a>
+            <p>1000 Independence Avenue, SW
+              Washington, DC 20585<br>
+              202-586-4128</p>
+            <div class="d-flex justify-content-start social-media-links social-links-footer">
+
+              <a href="https://www.facebook.com/energygov" title="Follow DOE on Facebook" class="no-disclaimer">
+        <span class="fa fa-facebook fa-lg" aria-hidden="true">
+          <span class="visually-hidden">Follow DOE on Facebook</span>
+        </span>
+              </a>
+              <a href="https://www.youtube.com/user/USdepartmentofenergy" title="View DOE videos on YouTube"
+                 class="no-disclaimer">
+        <span class="fa fa-youtube fa-lg" aria-hidden="true">
+          <span class="visually-hidden">View DOE videos on YouTube</span>
+        </span>
+              </a>
+              <a href="https://twitter.com/ENERGY" title="Follow DOE on Twitter" class="no-disclaimer">
+          <span class="fa fa-twitter fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Twitter</span>
+          </span>
+              </a>
+              <a href="https://www.instagram.com/energy" title="Follow DOE on Instagram" class="no-disclaimer">
+          <span class="fa fa-instagram fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Twitter</span>
+          </span>
+              </a>
+              <a href="https://www.linkedin.com/company/u-s--department-of-energy" title="Follow DOE on Linkedin"
+                 class="no-disclaimer">
+          <span class="fa fa-linkedin fa-lg" aria-hidden="true">
+             <span class="visually-hidden">Follow DOE on Linkedin</span>
+          </span>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <div class="footer-menu">
+            {# Skip link anchor is here #}
+            <a id="footer-links" tabindex="-1"></a>
+            <span class="footer-menu-icon"></span>
+            <div class="footer-menu-title">Department of Energy</div>
+            {# print the menu, it has been disabled #}
+            {{ drupal_entity('block', 'barrio_sub_theme_thedepartmentofenergy', check_access=false) }}
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <div class="footer-menu">
+            <span class="footer-menu-icon"></span>
+            <div class="footer-menu-title">Energy.gov</div>
+            {# print the menu, it has been disabled #}
+            {{ drupal_entity('block', 'barrio_sub_theme_energy.gov', check_access=false) }}
+          </div>
+        </div>
+        <div class="col-xs-12 col-sm-6 col-lg-3">
+          <div class="footer-menu">
+            <span class="footer-menu-icon"></span>
+            <div class="footer-menu-title">Federal Government</div>
+            {# print the menu, it has been disabled #}
+            {{ drupal_entity('block', 'barrio_sub_theme_federalgovernment', check_access=false) }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</footer>

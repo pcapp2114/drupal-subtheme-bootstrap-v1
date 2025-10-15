@@ -1,0 +1,94 @@
+{#
+/**
+ * @file
+ * Theme override to display a forum.
+ *
+ * May contain forum containers as well as forum topics.
+ *
+ * Available variables:
+ * - forums: The forums to display (as processed by forum-list.html.twig).
+ * - topics: The topics to display.
+ * - topics_pager: The topics pager.
+ * - forums_defined: A flag to indicate that the forums are configured.
+ *
+ * @see template_preprocess_forums()
+ */
+#}
+{# forum container twig #}
+
+{{ attach_library('classy/forum') }}
+
+{# First check if the view has result, then print it #}
+    {% if drupal_view_result('container_forum_description', 'block_1') is empty %}
+    {% else %}
+      {# print the Forum description view block #}
+      {{ drupal_entity('block', 'views_block__container_forum_description_block_1', check_access=false) }}
+    {% endif %}
+
+
+<div class="row">
+  <div class="col-sm-12 col-md-8">
+    {% if forums_defined %}
+      <div class="forum forum-container">
+        {{ forums }}
+        {{ topics }}
+        {{ topics_pager }}
+      </div>
+    {% endif %}
+  </div>
+  <div class="col-sm-12 col-md-4">
+    <div class="forum-search-form">
+      {# {{ drupal_view('forum_container_search', 'block_1') }} #}
+      {{ drupal_entity('block', 'exposedformforum_container_searchpage_1', check_access=false) }}
+    </div>
+
+    {# print the Manage subscriptions block #}
+    {{ drupal_entity('block', 'managesubscriptions', check_access=false) }}
+
+  </div>
+</div>
+
+
+<div class="row">
+
+  <div class="col-sm-12 col-md-4">
+    {# First check if the view has result, then print it, if empty show another view #}
+    {% if drupal_view_result('forum_file_upload_submission', 'block_1') is empty %}
+      {# If empty print forum_active_topicsview block #}
+    <div class="container-blocks">{{ drupal_entity('block', 'views_block__advanced_forum_active_topics_updated_block_1', check_access=false) }}</div>
+    {% else %}
+      {# print the forum group documents view block #}
+      {{ drupal_entity('block', 'views_block__forum_file_upload_submission_block_1', check_access=false) }}
+    {% endif %}
+  </div>
+
+  <div class="col-sm-12 col-md-4">
+    {# First check if the view has result, then print it, if empty show another view #}
+    {% if drupal_view_result('forum_file_upload_submission', 'block_2') is empty %}
+      {# If empty print the most_rated view block #}
+      <div class="container-blocks">{{ drupal_entity('block', 'views_block__most_rated_block_2', check_access=false) }}</div>
+    {% else %}
+      {# print the forum documents view block #}
+      {{ drupal_entity('block', 'views_block__forum_file_upload_submission_block_2', check_access=false) }}
+    {% endif %}
+  </div>
+
+  <div class="col-sm-12 col-md-4">
+    {# First check if the view has result, then print it #}
+    {% if drupal_view_result('forum_recent_comments', 'block_1') is empty %}
+    {% else %}
+      {# print the forum recent comments view block #}
+      <div
+        class="forum-comments-form">{{ drupal_entity('block', 'views_block__forum_recent_comments_block_1', check_access=false) }}</div>
+    {% endif %}
+  </div>
+
+</div> {# end row 2 #}
+
+{# Topic Documents datatable #}
+<div class="forum">{{ drupal_entity('block', 'views_block__forum_topic_documents_block_1', check_access=false) }}</div>
+
+{# File upload form #}
+<div class="forum-upload-form"><h3>File Upload</h3>
+  {{ drupal_entity('block', 'contactblock', check_access=false) }}</div>
+

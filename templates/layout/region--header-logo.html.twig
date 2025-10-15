@@ -1,0 +1,51 @@
+<div class="banner-logo clearfix">
+  <div class="d-flex banner-inner">
+    <div class="d-flex flex-column main-logo-header">
+      <div class="d-inline-flex flex-row">
+    <span href="/" title="Home" rel="home" class="main-logo-header__image">
+      <a class="main-logo-header__link" href="/" rel="home" title="Home">
+      <img src="/themes/custom/barrio_sub_theme/assets/images/logo-large-alt4.png" alt="Organizational Excellence"></a>
+    </span>
+
+        {# Display only for desktop md display and larger #}
+        <h1 class="main-logo-header__text"><a class="main-logo-header__link" href="/" rel="home" title="Home">Organizational
+            <span class="main-logo-header__text-alt">Excellence</span></a></h1>
+      </div>
+    </div>
+
+    <div class="flex-column right-header">
+      {# Display social, search, secondary here for md and up #}
+      <div class="d-none d-md-block">
+        <div class="d-flex justify-content-end">
+          <div class="search-box-header-desktop">
+            {% if logged_in %}
+              {{ drupal_entity('block', 'exposedformorgex_searchpage_1') }}
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+          <div class="secondary-menu">
+            {{ drupal_entity('block', 'barrio_sub_theme_secondarymenu') }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div> {# banner inner end #}
+
+  {# Display search here for sm and down #}
+  <div class="d-md-none">
+      <div class="d-flex justify-content-center search-box-header-mobile">
+        {% if logged_in %}
+          {{ drupal_entity('block', 'exposedformorgex_searchpage_2') }}
+        {% endif %}
+      </div>
+  </div>
+
+  {# Display secondary here for sm and down #}
+  <div class="d-md-none">
+        <div class="d-flex justify-content-center secondary-menu">
+          {{ drupal_entity('block', 'barrio_sub_theme_secondarymenu') }}
+        </div>
+  </div>
+</div>
